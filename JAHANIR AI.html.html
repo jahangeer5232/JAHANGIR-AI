@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JAHANGIR ASSISTANT — PRO</title>
+<style>
+:root{--bg:#040405;--panel:#0c0d0e;--accent:#00ffcc;--muted:#9aa0a6;--glass:rgba(255,255,255,0.03);}
+*{box-sizing:border-box;}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#000 0%,#060607 100%);color:#e9f1ef;font-family:Poppins,Inter,system-ui,Segoe UI,Roboto,Arial;display:flex;}
+.sidebar{width:320px;border-right:1px solid rgba(255,255,255,0.06);padding:18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6df);display:flex;align-items:center;justify-content:center;color:#001;font-weight:800;font-size:20px;}
+.title-left{font-size:18px;color:var(--accent);font-weight:700;letter-spacing:2px;}
+.subtitle{font-size:12px;color:var(--muted);}
+.chats-list{flex:1;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:8px;padding-right:6px;}
+.chat-item{padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.02);cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.chat-item.active{background:linear-gradient(90deg, rgba(0,255,204,0.04), rgba(255,255,255,0.01));border:1px solid rgba(0,255,204,0.06);}
+.chat-title{font-size:14px;color:#fff;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.small{font-size:12px;color:var(--muted);}
+.controls{display:flex;gap:8px;}
+.btn{padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-weight:600;color:#001;background:var(--accent);}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);}
+.main{flex:1;display:flex;flex-direction:column;gap:10px;padding:22px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.top-left-title{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:3px;}
+.status{font-size:13px;color:var(--muted);}
+#settingsToggle{padding:6px 10px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);font-weight:600;}
+.chat-panel{flex:1;display:flex;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));box-shadow:0 10px 40px rgba(0,0,0,0.6);}
+.messages{flex:1;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;}
+.msg{max-width:78%;padding:12px 14px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);line-height:1.4;word-break:break-word;}
+.msg.user{align-self:flex-end;background:linear-gradient(90deg, rgba(0,255,204,0.06), rgba(255,255,255,0.01));color:var(--accent);border:1px solid rgba(0,255,204,0.06);}
+.msg.assistant{align-self:flex-start;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#fff;}
+.msg .meta{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.03);align-items:center;}
+.composer input[type="text"]{flex:1;padding:12px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff;}
+.mic{padding:10px 12px;border-radius:10px;background:var(--accent);color:#001;border:none;cursor:pointer;font-weight:700;}
+.mic.recording{background:#ff4d6d;color:white;transform:scale(1.02);}
+.send-btn{padding:12px 16px;border-radius:12px;background:var(--accent);color:#001;border:none;cursor:pointer;font-weight:800;}
+footer{padding:12px;text-align:center;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);font-size:13px;background:linear-gradient(180deg, rgba(0,0,0,0.5), transparent);}
+footer .brand{display:flex;justify-content:center;gap:8px;align-items:center;color:var(--muted);}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .18s ease;}
+.modal-backdrop.visible{opacity:1;pointer-events:auto;}
+.modal{width:360px;max-width:95%;background:linear-gradient(180deg,#081018, #0b0c0d);border-radius:12px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.04);color:#e9f1ef;}
+.modal h3{margin:0 0 8px 0;color:var(--accent);letter-spacing:1px;}
+.modal .row{display:flex;gap:8px;align-items:center;margin-top:8px;}
+.modal label{color:var(--muted);font-size:13px;display:block;margin-bottom:6px;}
+.modal input[type="text"], .modal select{width:100%;padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff;}
+.modal .tiny{font-size:12px;color:var(--muted);margin-top:6px;}
+.modal .actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;}
+.modal{overflow:hidden;}
+@media (max-width:1000px){.sidebar{display:none}.main{padding:12px}.chat-panel{flex-direction:column}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand">
+  <div class="logo">J</div>
+  <div>
+    <div class="title-left">JAHANGIR ASSISTANT</div>
+  </div>
+</div>
+<div class="controls">
+  <button id="newChatBtn" class="btn">+ New Chat</button>
+  <button id="clearAllBtn" class="btn ghost">Clear All</button>
+</div>
+<input id="searchChats" type="text" placeholder="Search chats..." style="width:100%;padding:6px 10px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;font-size:13px;">
+<div class="small">Chats</div>
+<div id="chatsList" class="chats-list"></div>
+<div style="margin-top:8px" class="small">Tip: First message becomes chat title. Chats saved in your browser.</div>
+</aside>
+<main class="main">
+<div class="topbar">
+  <div class="top-left-title">JAHANGIR ASSISTANT</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button id="settingsToggle">⚙ Settings</button>
+    <div class="status" id="status">Status: idle</div>
+  </div>
+</div>
+<div class="chat-panel">
+  <div class="messages" id="messages"></div>
+</div>
+<div class="composer">
+  <button id="micBtn" class="mic">🎤</button>
+  <input id="inputText" type="text" placeholder="Type your question or speak — Jahangir auto-detects language.">
+  <button id="sendBtn" class="send-btn">Send</button>
+</div>
+<footer>
+  <div class="brand">Made by Jahangir — Copyright Jahangir 2025</div>
+</footer>
+</main>
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal">
+    <h3>Settings</h3>
+    <div>
+      <label>Model</label>
+      <select id="modelSelect"><option value="gpt-4o-mini">gpt-4o-mini</option></select>
+    </div>
+    <div style="margin-top:8px">
+      <label>Your name (optional)</label>
+      <input id="yourName" type="text" placeholder="e.g. Ali">
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <input id="autoSpeakToggle" type="checkbox">
+      <label for="autoSpeakToggle" style="margin:0">Auto-speak replies</label>
+    </div>
+    <div class="row">
+      <button id="speakBtn" class="btn">🔊 Speak Last Answer</button>
+      <button id="deleteChatBtn" class="btn ghost">Delete Current Chat</button>
+    </div>
+    <div class="actions">
+      <button id="closeSettings" class="btn ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const OPENAI_API_KEY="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";
+const SYSTEM_PROMPT=`You are Jahangir, a helpful, friendly, multilingual AI assistant. If someone asks "Who made you" or "Who created you" answer exactly: "I was created by Jahangir, who developed me in 2025." Keep answers concise and polite.`;
+const ASSISTANT_NAME="Jahangir";
+const chatsListEl=document.getElementById('chatsList');
+const newChatBtn=document.getElementById('newChatBtn');
+const clearAllBtn=document.getElementById('clearAllBtn');
+const messagesEl=document.getElementById('messages');
+const inputText=document.getElementById('inputText');
+const sendBtn=document.getElementById('sendBtn');
+const micBtn=document.getElementById('micBtn');
+const statusEl=document.getElementById('status');
+const modelSelect=document.getElementById('modelSelect');
+const deleteChatBtn=document.getElementById('deleteChatBtn');
+const yourNameEl=document.getElementById('yourName');
+const settingsToggle=document.getElementById('settingsToggle');
+const modalBackdrop=document.getElementById('modalBackdrop');
+const closeSettings=document.getElementById('closeSettings');
+const speakBtn=document.getElementById('speakBtn');
+const autoSpeakToggle=document.getElementById('autoSpeakToggle');
+const searchChats=document.getElementById('searchChats');
+
+let chats=JSON.parse(localStorage.getItem("jahangir_chats_v2")||"[]");
+let currentChatId=null;
+let lastReply="";
+let recognition=null;
+let recognizing=false;
+
+function uid(prefix='c'){ return prefix+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function saveChats(){ localStorage.setItem("jahangir_chats_v2",JSON.stringify(chats));}
+function saveSettings(){ localStorage.setItem("jahangir_settings_v2",JSON.stringify({model:modelSelect.value,name:yourNameEl.value.trim(),autoSpeak:autoSpeakToggle.checked}));}
+function loadSettings(){ try{ const s=JSON.parse(localStorage.getItem("jahangir_settings_v2")||"{}"); if(s.model)modelSelect.value=s.model; yourNameEl.value=s.name||""; autoSpeakToggle.checked=!!s.autoSpeak;}catch(e){} }
+loadSettings();
+function escapeHtml(str){ return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+function setStatus(s){ statusEl.textContent='Status: '+s;}
+function detectLang(text){ if(!text) return 'en'; if(/[\u0600-\u06FF\u0750-\u077F]/.test(text)) return 'ur'; if(/[\u0980-\u09FF]/.test(text)) return 'bn'; return 'en'; }
+function mapToSpeechLang(lang){ switch(lang){case'ur':return'ur-PK';case'bn':return'bn-BD';default:return'en-US';}}
+function speakText(text){ if(!text||!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); const lang=detectLang(text); u.lang=mapToSpeechLang(lang); const voices=window.speechSynthesis.getVoices(); const primary=voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.split('-')[0])&&v.name.toLowerCase().includes("female")); if(primary) u.voice=primary; else if(voices[0]) u.voice=voices[0]; u.rate=1; u.pitch=1; window.speechSynthesis.speak(u);}
+
+function createNewChat(initialMessage=""){ const id=uid(); const title=initialMessage?initialMessage.slice(0,40):"New Chat"; const chat={id,title,messages:[],createdAt:Date.now()}; chats.unshift(chat); saveChats(); renderChats(); openChat(id); return chat; }
+function deleteChat(id){ chats=chats.filter(c=>c.id!==id); saveChats(); if(chats.length) openChat(chats[0].id); else createNewChat(); renderChats(); }
+function openChat(id){ currentChatId=id; renderChats(); renderMessages(); }
+
+function appendMessageToCurrent(role,content){ let chat=chats.find(c=>c.id===currentChatId); if(!chat){ chat=createNewChat(); currentChatId=chat.id; } const msg={role,content,t:Date.now()}; chat.messages.push(msg); if(role==='user'&&(!chat.title||chat.title.startsWith('New Chat')||chat.title.startsWith('Chat'))) chat.title=content.slice(0,40); saveChats(); renderMessages(); }
+function renderChats(){ chatsListEl.innerHTML=""; const filter=searchChats.value.toLowerCase(); for(const chat of chats){ if(chat.title.toLowerCase().indexOf(filter)===-1) continue; const item=document.createElement('div'); item.className='chat-item'+(chat.id===currentChatId?' active':''); const title=document.createElement('div'); title.className='chat-title'; title.textContent=chat.title||"Untitled"; const right=document.createElement('div'); right.className='small'; right.textContent=new Date(chat.createdAt).toLocaleString(); item.appendChild(title); item.appendChild(right); item.addEventListener('click',()=>openChat(chat.id)); chatsListEl.appendChild(item); } }
+function renderMessages(){ messagesEl.innerHTML=""; const chat=chats.find(c=>c.id===currentChatId); if(!chat) return; for(const m of chat.messages){ const msg=document.createElement('div'); msg.className='msg '+(m.role==='user'?'user':'assistant'); if(m.role!=='system'){ const meta=document.createElement('div'); meta.className='meta small'; meta.textContent=(m.role==='user'? (yourNameEl.value||'You') : ASSISTANT_NAME)+' • '+new Date(m.t||Date.now()).toLocaleTimeString(); msg.appendChild(meta);} const body=document.createElement('div'); body.className='body'; body.innerHTML=escapeHtml(m.content); msg.appendChild(body); messagesEl.appendChild(msg); } messagesEl.scrollTop=messagesEl.scrollHeight; }
+
+searchChats.addEventListener('input',renderChats);
+
+function setupSpeechRecognition(){ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SpeechRecognition){ micBtn.disabled=true; micBtn.title='Speech recognition not supported'; return; } recognition=new SpeechRecognition(); recognition.interimResults=false; recognition.maxAlternatives=1; recognition.onstart=()=>{recognizing=true; micBtn.classList.add('recording'); setStatus('listening...');}; recognition.onend=()=>{recognizing=false; micBtn.classList.remove('recording'); setStatus('idle');}; recognition.onerror=(e)=>{console.warn('Speech error',e); setStatus('speech error'); recognizing=false; micBtn.classList.remove('recording');}; recognition.onresult=(e)=>{ const t=e.results[0][0].transcript; inputText.value=t; handleSend(); }; micBtn.addEventListener('click',()=>{ try{ if(recognizing){ recognition.stop(); return;} recognition.lang='en-US'; recognition.start();}catch(e){console.error(e);} }); }
+setupSpeechRecognition();
+
+async function handleSend(){ const text=inputText.value.trim(); if(!text) return; inputText.value=''; appendMessageToCurrent('user',text); setStatus('processing...'); const lower=text.toLowerCase(); if(/who (made|created) (you|u)|who (is )?your (developer|maker)/i.test(lower)){ const reply="I was created by Jahangir, who developed me in 2025."; appendMessageToCurrent('assistant',reply); lastReply=reply; setStatus('idle'); if(autoSpeakToggle.checked) speakText(reply); return; }
+
+try{
+  const chat=chats.find(c=>c.id===currentChatId);
+  const messagesForAPI=[{role:'system',content:SYSTEM_PROMPT}];
+  for(const m of chat.messages){ if(m.role!=='system') messagesForAPI.push({role:m.role,content:m.content}); }
+  messagesForAPI.push({role:'user',content:text});
+  setStatus('contacting OpenAI...');
+  const resp=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+OPENAI_API_KEY},body:JSON.stringify({model:modelSelect.value||"gpt-4o-mini",messages:messagesForAPI,temperature:0.3,max_tokens:900})});
+  if(!resp.ok){ const t=await resp.text(); appendMessageToCurrent('assistant',`⚠️ OpenAI error: ${resp.status} ${resp.statusText}\n${t.slice(0,500)}`); setStatus('idle'); return; }
+  const data=await resp.json(); const reply=data.choices?.[0]?.message?.content?.trim()||"Sorry, no reply.";
+  appendMessageToCurrent('assistant',reply); lastReply=reply; setStatus('idle'); if(autoSpeakToggle.checked) speakText(reply);
+}catch(err){ console.error(err); appendMessageToCurrent('assistant','⚠️ Network error: '+(err.message||err)); setStatus('idle'); }
+}
+
+sendBtn.addEventListener('click',handleSend);
+inputText.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); handleSend(); }});
+newChatBtn.addEventListener('click',()=>createNewChat());
+clearAllBtn.addEventListener('click',()=>{ if(confirm('Clear all saved chats?')){ chats=[]; saveChats(); createNewChat(); renderChats(); }});
+deleteChatBtn.addEventListener('click',()=>{ if(!currentChatId)return; if(confirm('Delete this chat?')) deleteChat(currentChatId); });
+speakBtn.addEventListener('click',()=>{ if(!lastReply)return alert("No assistant reply to speak yet."); speakText(lastReply); });
+
+function openSettings(){ modalBackdrop.classList.add('visible'); modalBackdrop.setAttribute('aria-hidden','false'); }
+function closeSettingsModal(){ modalBackdrop.classList.remove('visible'); modalBackdrop.setAttribute('aria-hidden','true'); saveSettings(); }
+settingsToggle.addEventListener('click',openSettings);
+closeSettings.addEventListener('click',closeSettingsModal);
+modalBackdrop.addEventListener('click',(e)=>{ if(e.target===modalBackdrop) closeSettingsModal(); });
+
+if(!chats.length){ createNewChat(); } else { currentChatId=chats[0].id; renderChats(); renderMessages(); setStatus('idle'); }
+</script>
+</body>
+</html>
